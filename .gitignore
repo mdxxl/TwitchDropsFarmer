@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+
+# Local configuration and runtime data
+get_info_company/settings.json
+accounts.txt
+accounts_pool.txt
+proxies.txt
+ready_for_sale.txt
+state.json
+viewer.log
+debug.log
+
+# Per-game runtime files
+games/*/accounts.txt
+games/*/proxies.txt
+games/*/proxyes.txt
+games/*/state.json
+games/*/ready_for_sale.txt
+games/*/preview_*.png
+
+# Generated previews and image cache
+generate_img/cache/
+generate_img/preview_*.png
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
