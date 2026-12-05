@@ -260,11 +260,13 @@ python bot.py
 Если бот запущен на VPS и панель нужно открыть с другого устройства:
 
 1. В `config.py` задай `WEB_HOST = "0.0.0.0"` и нужный `WEB_PORT` (по умолчанию `8080`).
-2. Открой этот порт в firewall на VPS и в security group/панели провайдера. Пример для `ufw`:
+2. Открой этот порт в firewall на VPS и в security group/панели провайдера. Если VPS на Windows, запусти PowerShell от имени администратора:
 
-```bash
-sudo ufw allow 8080/tcp
+```powershell
+New-NetFirewallRule -DisplayName "Twitch Drops Farmer" -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Allow -Profile Any
 ```
+
+Если в `WEB_PORT` указан другой порт — замени `8080` в команде.
 
 3. Открой в браузере:
 
