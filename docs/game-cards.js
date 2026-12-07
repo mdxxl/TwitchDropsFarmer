@@ -41,6 +41,16 @@
     "assets/game-cards/helldivers-2.webp",
     "assets/game-cards/cyberpunk-2077.webp",
     "assets/game-cards/terraria.webp",
+    "assets/game-cards/world-of-warcraft.webp",
+    "assets/game-cards/final-fantasy-xiv.webp",
+    "assets/game-cards/diablo-iv.webp",
+    "assets/game-cards/path-of-exile-2.webp",
+    "assets/game-cards/genshin-impact.webp",
+    "assets/game-cards/honkai-star-rail.webp",
+    "assets/game-cards/sea-of-thieves.webp",
+    "assets/game-cards/no-mans-sky.webp",
+    "assets/game-cards/pubg.webp",
+    "assets/game-cards/the-finals.webp",
   ];
 
   const UNIT = 56; // the background grid's step
