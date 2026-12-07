@@ -13,8 +13,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/app-icon.png">
   <link rel="stylesheet" href="assets/vendor/lenis.css">
-  <link rel="stylesheet" href="styles.css?v=20261206-2">
-  <link rel="stylesheet" href="assets/landing.css?v=20261206-12">
+  <link rel="stylesheet" href="styles.css?v=20261207-10">
+  <link rel="stylesheet" href="assets/landing.css?v=20261207-10">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -121,15 +121,29 @@
   <main id="main">
     <div class="hero-zone">
       <div class="ambient-grid" aria-hidden="true"></div>
+      <div class="hero-deck" aria-hidden="true">
+        <div class="hero-deck-grid">
+          <div class="deck-cell" data-deck-cell><img alt="" width="285" height="380" decoding="async"></div>
+          <div class="deck-cell" data-deck-cell><img alt="" width="285" height="380" decoding="async"></div>
+          <div class="deck-cell" data-deck-cell><img alt="" width="285" height="380" decoding="async"></div>
+          <div class="deck-cell" data-deck-cell><img alt="" width="285" height="380" decoding="async"></div>
+          <div class="deck-cell" data-deck-cell><img alt="" width="285" height="380" decoding="async"></div>
+          <div class="deck-cell" data-deck-cell><img alt="" width="285" height="380" decoding="async"></div>
+        </div>
+      </div>
       <section class="hero" id="top">
       <div class="shell hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="signal-dot" aria-hidden="true"></span> self-hosted · twitch drops · python</p>
+          <p class="eyebrow"><span class="signal-dot" aria-hidden="true"></span> self-hosted · Twitch API · без браузера</p>
           <h1>Мультиаккаунтный фарм Twitch Drops в&nbsp;одной панели</h1>
-          <p class="hero-lead">Асинхронный фармер сам ведёт playback-сессию, забирает награды, меняет прокси и сохраняет прогресс по каждой игре.</p>
+          <p class="hero-lead">Асинхронный фармер ведёт playback-сессию, забирает награды, меняет прокси и сохраняет прогресс по каждой игре.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://github.com/mdxxl/TwitchDropsFarmer" target="_blank" rel="noreferrer">
-              Открыть GitHub
+              Открыть репозиторий
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+            <a class="text-link" href="demo/index.html" data-demo-open>
+              Открыть демо
               <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
             </a>
           </div>
@@ -138,8 +152,7 @@
 
         <div class="hero-visual">
           <a class="demo-window" href="demo/index.html" data-demo-open aria-label="Открыть интерактивное демо панели Twitch Drops Farmer">
-            <img src="assets/demo-panel-blur.jpg" width="1440" height="900" alt="Веб-панель Twitch Drops Farmer: список аккаунтов, прогресс дропов, готовые аккаунты и журнал событий">
-            <span class="demo-window-pixels" aria-hidden="true"></span>
+            <img src="assets/demo-panel.jpg" width="1440" height="900" alt="Веб-панель Twitch Drops Farmer: список аккаунтов, прогресс дропов, готовые аккаунты и журнал событий">
             <span class="demo-window-dock">
               <span class="demo-window-dock-label">Интерактивная панель</span>
               <span class="demo-window-cta">
@@ -148,7 +161,6 @@
               </span>
             </span>
           </a>
-          <p class="preview-note">Настоящий интерфейс · данные демонстрационные</p>
         </div>
       </div>
     </section>
@@ -166,12 +178,12 @@
               <span>heartbeat</span>
             </div>
             <div class="signal-cell">
-              <strong>10 – 14 с</strong>
+              <strong>10–14 с</strong>
               <span>Drops Pulse</span>
             </div>
             <div class="signal-cell">
-              <strong>1280×720</strong>
-              <span>превью кампании</span>
+              <strong>0</strong>
+              <span>браузеров</span>
             </div>
           </div>
         </div>
@@ -182,7 +194,6 @@
     <section class="section how" id="how">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">как засчитывается просмотр</p>
           <h2>Три шага от playback-сессии до клейма</h2>
           <p class="section-lead">Бот не открывает браузер. Он повторяет клиентский сценарий просмотра через Twitch API и держит сессию активной, пока идёт кампания.</p>
         </header>
@@ -212,9 +223,8 @@
     <section class="section modules" id="modules">
       <div class="shell">
         <header class="section-head">
-          <p class="eyebrow">что внутри</p>
-          <h2>Пять модулей, которые закрывают весь цикл</h2>
-          <p class="section-lead">От поиска кампании до проверки готового аккаунта. Всё управление — в одной веб-панели.</p>
+          <h2>Пять модулей, одна панель</h2>
+          <p class="section-lead">От поиска кампании до проверки готового аккаунта. Аккаунты, прокси и прогресс общие для всех модулей.</p>
         </header>
 
         <div class="module-grid">
@@ -223,7 +233,6 @@
               <img src="assets/module-campaigns.png?v=3" alt="" width="600" height="360" decoding="async">
             </figure>
             <div class="module-card-body">
-              <span class="module-index">01</span>
               <h3>Кампании Drops</h3>
               <p>Игры, награды и сроки кампаний</p>
             </div>
@@ -234,7 +243,6 @@
               <img src="assets/module-checker.png?v=3" alt="" width="600" height="360" decoding="async">
             </figure>
             <div class="module-card-body">
-              <span class="module-index">02</span>
               <h3>Чекер аккаунтов</h3>
               <p>Токен, бан и инвентарь</p>
             </div>
@@ -245,7 +253,6 @@
               <img src="assets/module-proxy.png?v=3" alt="" width="600" height="360" decoding="async">
             </figure>
             <div class="module-card-body">
-              <span class="module-index">03</span>
               <h3>Пул прокси</h3>
               <p>Проверка и автозамена</p>
             </div>
@@ -256,7 +263,6 @@
               <img src="assets/module-ready.png?v=3" alt="" width="600" height="360" decoding="async">
             </figure>
             <div class="module-card-body">
-              <span class="module-index">04</span>
               <h3>Готовые аккаунты</h3>
               <p>Поиск и экспорт</p>
             </div>
@@ -267,7 +273,6 @@
               <img src="assets/module-log.png?v=3" alt="" width="600" height="360" decoding="async">
             </figure>
             <div class="module-card-body">
-              <span class="module-index">05</span>
               <h3>Журнал событий</h3>
               <p>Прогресс, награды и ошибки сети</p>
             </div>
@@ -276,7 +281,7 @@
           <article class="module-card module-card--list">
             <div class="module-list-area">
               <ul class="checklist">
-                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>5 модулей в одной панели</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Пять модулей</li>
                 <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Веб-панель и живой журнал</li>
                 <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Общий пул аккаунтов и прокси</li>
                 <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>state.json по каждой игре</li>
@@ -285,8 +290,8 @@
               </ul>
             </div>
             <div class="module-card-body">
-              <span class="module-index">06</span>
-              <h3>Всё в одном месте</h3>
+              <h3>Одна панель</h3>
+              <p>Аккаунты, прокси и state.json — общие для всех модулей.</p>
             </div>
           </article>
         </div>
@@ -296,8 +301,7 @@
     <section class="section stack-section" aria-labelledby="stack-title">
       <div class="shell">
         <div class="stack-head">
-          <p class="eyebrow">под капотом</p>
-          <h2 id="stack-title">Простой стек</h2>
+          <h2 id="stack-title">Python, GQL и WebSocket</h2>
         </div>
         <div class="stack-grid">
           <div class="stack-item">
@@ -331,13 +335,18 @@
     <section class="section start-section" id="start">
       <div class="shell start-grid">
         <div class="start-copy">
-          <p class="eyebrow">быстрый старт</p>
           <h2>Запуск на своей машине</h2>
           <p>Клонируйте репозиторий, установите зависимости и заполните <code>config.py</code>. Веб-панель поднимется на <code>127.0.0.1:8080</code>.</p>
-          <a class="text-link" href="https://github.com/mdxxl/TwitchDropsFarmer#установка" target="_blank" rel="noreferrer">
-            Инструкция в README
-            <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
-          </a>
+          <div class="start-actions">
+            <a class="btn btn-primary" href="https://github.com/mdxxl/TwitchDropsFarmer" target="_blank" rel="noreferrer">
+              Открыть репозиторий
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+            <a class="text-link" href="https://github.com/mdxxl/TwitchDropsFarmer#установка" target="_blank" rel="noreferrer">
+              Инструкция в README
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+          </div>
         </div>
         <div class="terminal-card">
           <div class="terminal-head">
@@ -367,7 +376,7 @@
         <a href="#how">Как работает</a>
         <a href="https://github.com/mdxxl/TwitchDropsFarmer" target="_blank" rel="noreferrer">Репозиторий</a>
       </nav>
-      <p class="footer-note">Не связан с Twitch Interactive · 2026</p>
+      <p class="footer-note">Не связан с Twitch Interactive · обложки игр принадлежат правообладателям · 2026</p>
     </div>
   </footer>
 
@@ -400,7 +409,7 @@
   </div>
 
   <script src="assets/vendor/lenis.min.js"></script>
-  <script src="assets/vendor/motion.js"></script>
-  <script src="script.js?v=20261206-3"></script>
+  <script src="script.js?v=20261207-10"></script>
+  <script src="game-cards.js?v=20261207-10"></script>
 </body>
 </html>

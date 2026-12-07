@@ -1,7 +1,7 @@
 const copyButtons = document.querySelectorAll("[data-copy]");
 
-// Interactive demo lives in an overlay. Only the close button closes it;
-// the backdrop and Escape do not.
+// Interactive demo lives in an overlay. It closes from the button,
+// the backdrop or Escape, and returns focus to the trigger.
 (() => {
   const modal = document.getElementById("demoModal");
   const shell = modal ? modal.querySelector(".demo-modal-shell") : null;
@@ -93,6 +93,16 @@ const copyButtons = document.querySelectorAll("[data-copy]");
 
   triggers.forEach((trigger) => trigger.addEventListener("click", openDemo));
   closeButton.addEventListener("click", closeDemo);
+
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) closeDemo();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (modal.hidden || modal.classList.contains("is-closing")) return;
+    closeDemo();
+  });
 })();
 
 copyButtons.forEach((button) => {
@@ -216,73 +226,6 @@ copyButtons.forEach((button) => {
       .finally(() => window.clearTimeout(timeout));
   }
 
-  // One quiet entrance per section, triggered when the section enters view.
-  if (window.Motion && !reduceMotion.matches && "IntersectionObserver" in window) {
-    const { animate } = window.Motion;
-    const groups = [
-      { root: ".how", items: [".how .section-head", ".how .step"], stagger: 0.06 },
-      { root: ".modules", items: [".modules .section-head", ".modules .module-card"], stagger: 0.045 },
-      { root: ".stack-section", items: [".stack-section .stack-head", ".stack-section .stack-item"], stagger: 0.045 },
-      { root: ".start-section", items: [".start-section .start-copy", ".start-section .terminal-card"], stagger: 0.06 },
-    ];
-
-    const finish = (element) => {
-      element.style.removeProperty("opacity");
-      element.style.removeProperty("transform");
-    };
-
-    try {
-      groups.forEach(({ root, items, stagger }) => {
-        const section = document.querySelector(root);
-        if (!section) return;
-
-        const targets = Array.from(section.querySelectorAll(items.join(",")));
-        if (!targets.length) return;
-
-        // Sections already on screen at load stay untouched.
-        if (section.getBoundingClientRect().top < window.innerHeight * 0.92) return;
-
-        targets.forEach((element) => {
-          element.style.opacity = "0";
-          element.style.transform = "translateY(16px)";
-        });
-
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
-              observer.disconnect();
-
-              targets.forEach((element, index) => {
-                const controls = animate(
-                  element,
-                  {
-                    opacity: [0, 1],
-                    y: [16, 0],
-                  },
-                  {
-                    duration: 0.7,
-                    delay: Math.min(index * stagger, 0.24),
-                    ease: [0.22, 1, 0.36, 1],
-                  }
-                );
-                const delay = Math.min(index * stagger, 0.24);
-                if (controls && controls.finished) {
-                  controls.finished.then(() => finish(element)).catch(() => finish(element));
-                }
-                window.setTimeout(() => finish(element), 900 + delay * 1000);
-              });
-            });
-          },
-          { threshold: 0.08, rootMargin: "0px 0px -6% 0px" }
-        );
-
-        observer.observe(section);
-      });
-    } catch {
-      document.querySelectorAll('[style*="translateY(16px)"]').forEach(finish);
-    }
-  }
 })();
 
 (() => {

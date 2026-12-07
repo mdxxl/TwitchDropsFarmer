@@ -33,7 +33,7 @@
   --line-strong: rgba(255, 255, 255, 0.14);
   --text: #f1edf0;
   --muted: #b0a7ad;
-  --dim: #81777e;
+  --dim: #948a91;
   --accent: #ff5d9e;
   --accent-strong: #ff7bae;
   --accent-soft: rgba(255, 93, 158, 0.1);
@@ -49,10 +49,6 @@
 
 * {
   box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
 }
 
 body {
@@ -113,6 +109,11 @@ svg {
   display: block;
 }
 
+a,
+button {
+  scroll-margin-top: 100px;
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -122,7 +123,7 @@ svg {
   position: fixed;
   top: 12px;
   left: 12px;
-  z-index: 20;
+  z-index: 1000;
   padding: 10px 14px;
   background: var(--text);
   color: var(--bg);
@@ -269,6 +270,7 @@ svg {
 .brand {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: 10px;
   font-size: 14px;
   font-weight: 500;
@@ -289,6 +291,9 @@ svg {
 
 .site-nav a,
 .footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--dim);
   font-size: 13px;
   font-weight: 500;
@@ -351,7 +356,7 @@ h1 {
 
 .hero-meta span {
   padding-inline: 8px;
-  color: #5c555c;
+  color: #8a8088;
 }
 
 .hero-visual {
@@ -389,7 +394,7 @@ h1 {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, transparent 56%, rgba(9, 8, 10, 0.62) 100%);
+  background: linear-gradient(180deg, transparent 68%, rgba(9, 8, 10, 0.55) 100%);
   opacity: 0.55;
   transition: opacity 200ms ease;
 }
@@ -1342,7 +1347,10 @@ h2 {
   }
 
   .terminal-card pre {
+    overflow-x: hidden;
     font-size: 11px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 
   .copy-button {
@@ -1513,10 +1521,6 @@ body.demo-open {
   transform: translateY(18px) scale(0.965);
   transition: opacity 300ms ease, transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
-}
-
-.demo-modal-shell:focus {
-  outline: none;
 }
 
 .demo-modal-shell::before {
